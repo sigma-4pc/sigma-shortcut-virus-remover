@@ -27,7 +27,7 @@
 #include <wchar.h>
 
 #define APP_NAME    L"Sigma Shortcut Virus Remover"
-#define APP_VERSION L"4.3.0"
+#define APP_VERSION L"4.3.1"
 #define URL_SITE    L"https://sigma-4pc.com/2580/sigma-shortcut-virus-remover"
 #define URL_FB      L"https://www.facebook.com/sigma4pc"
 #define REG_KEY     L"Software\\Sigma4PC\\ShortcutVirusRemover"
@@ -284,7 +284,7 @@ static HWND g_linkSite, g_linkFb, g_linkAbout;
 static HFONT g_fTitle, g_fSub, g_fHead, g_fBody, g_fSmall, g_fBtn, g_fBtnBig, g_fIcon;
 static HWND g_tip;
 static int  g_dpi = 96;
-static int  g_lang = LANG_AR;
+static int  g_lang = LANG_EN;
 static int  g_W = 980, g_H = 660;
 
 static RECT g_rcHeader, g_rcDrivesLbl, g_rcResultsLbl, g_rcLogLbl, g_rcScope;
@@ -1927,7 +1927,7 @@ static void LoadLanguage(void)
   HKEY k;
   WCHAR buf[16];
   DWORD type = REG_SZ, sz = sizeof(buf);
-  g_lang = LANG_AR;
+  g_lang = LANG_EN;   /* first run: English */
   if (RegOpenKeyExW(HKEY_CURRENT_USER, REG_KEY, 0, KEY_READ, &k) == ERROR_SUCCESS) {
     if (RegQueryValueExW(k, REG_VALUE, NULL, &type, (LPBYTE)buf, &sz) == ERROR_SUCCESS &&
         type == REG_SZ) {
