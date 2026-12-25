@@ -7,8 +7,8 @@ A permanent reference for the UI of Sigma's Windows tools (Shortcut Virus Remove
 AutoRun Virus Killer and any later tool). Every rule is written in Arabic and English with a short
 implementation note describing how it is done in code.
 
-- **النسخة / Version:** 1.0 — 2026-12-25
-- **يُطبّق على / Applies to:** Sigma Shortcut Virus Remover 4.1.0+، Sigma AutoRun Virus Killer (قادم)
+- **النسخة / Version:** 1.1 — 2026-12-25
+- **يُطبّق على / Applies to:** Sigma Shortcut Virus Remover 4.3.1+، Sigma AutoRun Virus Killer (قادم)
 - **الملفات المرجعية / Reference files:** `src/main.c` (Win32/C)، `src/app.rc`، `src/app.manifest`، `assets/sigma.ico`، `assets/logo160.dat`
 
 ---
@@ -18,16 +18,18 @@ implementation note describing how it is done in code.
 **عربي:** الواجهة عربية وإنجليزية، وبها زر تبديل واضح في الهيدر (يظهر اللغة الأخرى: «English» في الوضع العربي و«عربي» في الإنجليزي).
 كل نص ظاهر للمستخدم يأتي من **جدول نصوص واحد** (مصفوفة `[id][lang]`)، ولا يوجد نص مكتوب مباشرة داخل الكود.
 اختيار اللغة يُحفظ في `HKCU\Software\Sigma4PC\<ToolName>` تحت القيمة `Language` = `ar` أو `en`،
-والبرنامج يفتح على آخر اختيار. التبديل يعيد ترجمة الواجهة والسجل معًا دون إعادة تشغيل.
+وأول تشغيل يفتح **إنجليزي**، وبعد كده يفتح على آخر اختيار محفوظ. التبديل يعيد ترجمة الواجهة والسجل معًا دون إعادة تشغيل.
 
 **English:** The UI is Arabic and English with a clear toggle button that shows the *other* language
 ("English" while in Arabic, "عربي" while in English). Every user-visible string comes from **one
 string table** (`[id][lang]` array); no literals inside the drawing/logic code. The choice is stored in
-`HKCU\Software\Sigma4PC\<ToolName>`, value `Language` = `ar`/`en`, and the app opens on the last one.
+`HKCU\Software\Sigma4PC\<ToolName>`, value `Language` = `ar`/`en`. The **first run opens in English**
+(no stored value); after that the app opens on the last saved choice.
 Switching re-renders the whole UI **and the log** without a restart.
 
 *Implementation:* `enum { S_* }` + `g_str[S_COUNT][2]` + `#define S(id) g_str[id][g_lang]`;
-`LoadLanguage()` / `SaveLanguage()`; `ApplyLanguage()` rebuilds texts, columns, layout and the log view.
+`LoadLanguage()` starts from `LANG_EN` and only switches to Arabic when the stored value is `ar`;
+`SaveLanguage()`; `ApplyLanguage()` rebuilds texts, columns, layout and the log view.
 
 ---
 
