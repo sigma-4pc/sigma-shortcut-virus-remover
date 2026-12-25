@@ -5,14 +5,14 @@
 #   1. mingw-w64 i686 (CC / WINDRES can be overridden)
 #   2. zig cc (ZIG=/path/to/zig, zig 0.14+ ships a resource compiler as "zig rc")
 #
-# Output: build/Sigma-Shortcut-Virus-Remover-4.3.0-Windows-x86.exe
-#         dist/Sigma-Shortcut-Virus-Remover-4.3.0-Windows-x86.zip
+# Output: build/Sigma-Shortcut-Virus-Remover-4.3.1.exe
+#         dist/Sigma-Shortcut-Virus-Remover-4.3.1.zip
 set -euo pipefail
 cd "$(dirname "$0")"
 
 APP=Sigma-Shortcut-Virus-Remover
-VER=4.3.0
-OUT=$APP-$VER-Windows-x86.exe
+VER=4.3.1
+OUT=$APP-$VER.exe
 
 SRC=src/main.c
 RCFILE=src/app.rc
@@ -44,6 +44,6 @@ ls -l "build/$OUT"
 
 cp -f README.md build/
 cp -f LICENSE build/LICENSE.txt
-rm -f "dist/$APP-$VER-Windows-x86.zip"
-( cd build && zip -q -9 "../dist/$APP-$VER-Windows-x86.zip" "$OUT" README.md LICENSE.txt )
-echo "== packaged: dist/$APP-$VER-Windows-x86.zip"
+rm -f "dist/$APP-$VER.zip"
+( cd build && zip -q -9 "../dist/$APP-$VER.zip" "$OUT" README.md LICENSE.txt )
+echo "== packaged: dist/$APP-$VER.zip"

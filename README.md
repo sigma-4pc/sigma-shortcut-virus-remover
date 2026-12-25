@@ -38,7 +38,7 @@ It changes attributes only. It never deletes or edits your files, and it contain
 - **Full log:** every operation is timestamped, and "Save log" writes the results and the log to a UTF-8
   text file.
 - **Two languages:** Arabic and English with one toggle in the header, every string from a single string
-  table. The choice is saved and restored on the next run.
+  table. The first run opens in English; after that the saved choice is restored.
 - **Full right-to-left:** in Arabic the whole interface mirrors (columns, buttons, header, status bar,
   progress bar), with bidi isolation so paths are never reordered.
 - **No installation:** one portable x86 executable that runs on 32-bit and 64-bit Windows 7 and newer, with
@@ -53,7 +53,7 @@ It changes attributes only. It never deletes or edits your files, and it contain
 
 ## Usage
 
-1. Plug in the drive and run `Sigma-Shortcut-Virus-Remover-4.3.0-Windows-x86.exe`.
+1. Plug in the drive and run `Sigma-Shortcut-Virus-Remover-4.3.1.exe`.
 2. Tick one or more drives in the list (or press "Select all"), and press "Refresh" if you plugged a drive
    in after start. For a single folder, press "Select folder": it appears as a row in the same list, and
    "Clear scope" removes it.
@@ -62,7 +62,8 @@ It changes attributes only. It never deletes or edits your files, and it contain
 5. If shortcuts are left over, press **Delete leftover shortcuts**: eligible ones are moved to the Recycle
    Bin after a confirmation with the exact count.
 6. **Undo** puts the original attributes back; **Save log** writes the results and the log to a text file.
-7. The language button in the header switches between Arabic and English.
+7. The language button in the header switches between Arabic and English. The first run is English; the
+   choice you make is remembered for the next run.
 
 The main button turns into **Stop** while a scan or restore is running.
 
@@ -77,7 +78,7 @@ sudo apt install gcc-mingw-w64-i686
 ```
 
 `build.sh` picks the first toolchain it finds (MinGW-w64 i686, then zig cc), builds the resource file, links
-the executable and packs `build/Sigma-Shortcut-Virus-Remover-<version>-Windows-x86.exe` plus a zip with the
+the executable and packs `build/Sigma-Shortcut-Virus-Remover-<version>.exe` plus a zip with the
 README and the license in `dist/`. Override with `CC=` and `WINDRES=` if needed.
 
 The icon and the header logo are generated from the official Sigma 4PC logo:
